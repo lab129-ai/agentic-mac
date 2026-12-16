@@ -10,8 +10,10 @@ steps() {
       plan) hand "install Homebrew (asks for your password)" ;;
       check) missing "Homebrew is not installed" ;;
       apply)
-        hand "install Homebrew in your own terminal, it asks for your password. The command is on https://brew.sh"
-        say "        Then run ./setup.sh apply base again."
+        hand "install Homebrew yourself, it asks for your Mac password. Either:"
+        say "        - download the .pkg from https://github.com/Homebrew/brew/releases/latest and open it, or"
+        say "        - open a second Terminal window (Cmd N) and paste the command from https://brew.sh"
+        say "        It also installs Apple's developer tools. Then run ./setup.sh apply base again."
         exit 3
         ;;
     esac

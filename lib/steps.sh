@@ -87,7 +87,7 @@ package() {
     apply)
       find_brew || stop "Homebrew is missing. Run ./setup.sh apply base first."
       if [ -n "$password" ] && ! [ -t 0 ]; then
-        hand "this one asks for your password. Run it in your own terminal, then run this module again:"
+        hand "this one asks for your Mac password. Open a second Terminal window (Cmd N), paste this, then run this module again:"
         say "        brew install --$kind $name"
         exit 3
       fi

@@ -4,7 +4,31 @@ You are here for one of two reasons: to set up somebody's Mac, or to change this
 
 ## Set up a Mac
 
-The person decides, you do the work. Use plain words. They may not know Homebrew or AeroSpace.
+The person decides, you do the work. Use plain words. They may not know Homebrew or AeroSpace, and their Mac may have nothing on it but you: no Homebrew, no developer tools, no Git. Build it up with them, one step at a time, and never assume that something is already there.
+
+### When a step needs them
+
+You run without a terminal of your own, so anything that asks for the Mac password is theirs. `setup.sh` stops with exit code 3 and prints the command. Then:
+
+1. Tell them in one sentence why: "This needs your Mac password, so you type it yourself."
+2. Tell them how: "Press `Cmd N` for a second Terminal window, paste this command, press `Enter`, type your password (you will not see it), press `Enter`."
+3. Give them exactly one command. Wait until they say it is done, then run the same module again.
+
+The usual ones on a new Mac:
+
+| What | Their command, or what they click |
+|---|---|
+| Homebrew | Download the `.pkg` from https://github.com/Homebrew/brew/releases/latest and open it, or paste the command from https://brew.sh. It also installs Apple's developer tools; that takes a few minutes. |
+| Apple's developer tools alone, if Git is missing and they skip Homebrew | `xcode-select --install`, then click Install |
+| Karabiner-Elements | `brew install --cask karabiner-elements` |
+
+After Homebrew, `setup.sh` finds it by itself. Their own Terminal finds it in a new window.
+
+### Moving into herdr
+
+You start in a plain Terminal. After `agents`, they move over: `Hyper Enter` opens Ghostty with herdr. Ask them to start you there again (`claude --continue`, `codex resume` or `agy`) and go on with `cockpit` and the exercises from inside herdr. Only then can you use the herdr commands below.
+
+### Steps
 
 1. Run `./setup.sh plan`. Add `--projects FOLDER` if their projects are not in `~/Projects`; ask.
 2. Tell them in a few sentences what would change. Name every line that says REPLACE, and everything marked "by hand". Wait for a yes.
@@ -20,12 +44,12 @@ What to say at each module, for the person:
 
 | Module | They do by hand | Test together |
 |---|---|---|
-| `base` | Install Homebrew in their own terminal if missing (password). Tell Git their name and email | `rg --version` |
-| `hyper` | Karabiner: password, driver extension, Input Monitoring, background service; ISO or ANSI keyboard | Caps Lock + a letter types nothing |
+| `base` | Install Homebrew if missing (see above). Tell Git their name and email | `rg --version` |
+| `hyper` | Install Karabiner in their own window (password), then allow its driver extension, Input Monitoring, background service; ISO or ANSI keyboard | Caps Lock + a letter types nothing |
 | `windows` | Accessibility for AeroSpace | `Hyper B`, `Hyper Tab` |
 | `launcher` | `Cmd Space` for Raycast, script folder, hotkeys, aliases. Then the optional Raycast part below | `Hyper O`, type a project name |
 | `terminal` | Open a new terminal window | the prompt shows the branch in a Git folder |
-| `agents` | Log in to each agent once: start `claude`, `codex` or `agy` in herdr and follow it. Allow herdr's notifications | `Hyper Enter`, then `Ctrl B`, `?` |
+| `agents` | Move into herdr (see above). Log in to each other agent they want once: start it in herdr and follow it. Allow herdr's notifications | `Hyper Enter`, then `Ctrl B`, `?` |
 | `cockpit` | nothing | open a project, `Hyper D` |
 
 After `agents`, every agent has the guide `herdr-at-work` (in `~/.claude/skills` and `~/.agents/skills`), and herdr's own hooks for the agents that are installed. For herdr commands, run `herdr --skill`; the installed version is right if anything here differs. Offer exercise 8 to show what agents can do in herdr.
