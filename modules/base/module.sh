@@ -1,0 +1,32 @@
+# shellcheck shell=bash
+# Homebrew, Git basics, command line tools.
+
+steps() {
+  local name
+  if find_brew; then
+    ok "Homebrew is installed"
+  else
+    case "$MODE" in
+      plan) hand "install Homebrew (asks for your password)" ;;
+      check) missing "Homebrew is not installed" ;;
+      apply)
+        hand "install Homebrew in your own terminal, it asks for your password. The command is on https://brew.sh"
+        say "        Then run ./setup.sh apply base again."
+        exit 3
+        ;;
+    esac
+  fi
+  while read -r name _; do package formula "$name"; done <"$REPO/modules/base/packages.txt"
+  if [ "$MODE" = plan ] && ! find_brew; then
+    todo "set git init.defaultBranch and push.autoSetupRemote, if you have not set them"
+  else
+    git_default init.defaultBranch main
+    git_default push.autoSetupRemote true
+  fi
+}
+
+by_hand() {
+  if find_brew && [ -z "$(git config --global --get user.email || true)" ]; then
+    hand "tell Git who you are: git config --global user.name \"...\" and user.email \"...\""
+  fi
+}

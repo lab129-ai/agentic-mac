@@ -1,0 +1,15 @@
+git             # version control; newer than the one from Apple
+gh              # GitHub in the terminal
+jq              # read JSON; our scripts need it
+ripgrep         # rg: search in files
+fd              # find files
+fzf             # pick from a list by typing
+zoxide          # z: jump to a folder you visited before
+bat             # show a file with colors
+eza             # a better ls
+lazygit         # lg: review and commit by keyboard
+git-delta       # readable diffs
+yazi            # y: browse files by keyboard
+btop            # what is the Mac busy with
+tlrc            # tldr: short examples for a command
+glow            # show Markdown nicely in the terminal; agents use it, too

@@ -1,0 +1,28 @@
+#!/bin/bash
+# Open a file in an app and put the new window on an AeroSpace workspace, without taking the focus.
+#   show-window FILE WORKSPACE [APP]
+set -euo pipefail
+PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:/usr/bin:/bin:$PATH"
+file=${1:?which file?}
+place=${2:?which workspace?}
+app=${3:-}
+[ -e "$file" ] || { echo "show-window: $file does not exist" >&2; exit 1; }
+command -v aerospace >/dev/null || { echo "show-window: AeroSpace is not installed" >&2; exit 1; }
+here=$(aerospace list-workspaces --focused)
+
+windows() { aerospace list-windows --all --format '%{window-id}' | sort; }
+before=$(windows)
+if [ -n "$app" ]; then open -g -a "$app" "$file"; else open -g "$file"; fi
+
+for _ in $(seq 1 20); do
+  new=$(comm -13 <(printf '%s\n' "$before") <(windows) | head -n 1)
+  if [ -n "$new" ]; then break; fi
+  sleep 0.25
+done
+if [ -z "$new" ]; then
+  echo "show-window: opened $file, but found no new window. Is it open already? It stays where it is." >&2
+  exit 1
+fi
+aerospace move-node-to-workspace --window-id "$new" "$place"
+aerospace workspace "$here" # some apps take the focus anyway
+echo "On workspace $place. Hyper $place shows it, Hyper Tab brings you back."

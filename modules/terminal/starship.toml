@@ -1,0 +1,8 @@
+# Prompt from agentic-mac: folder, branch, state, and how long a slow command took
+format = "$directory$git_branch$git_status$cmd_duration$line_break$character"
+
+[directory]
+truncate_to_repo = true
+
+[cmd_duration]
+min_time = 2000

@@ -1,0 +1,86 @@
+# AeroSpace config from agentic-mac. The keys are explained in docs/keymap.md.
+# Hyper (Caps Lock) is cmd-alt-shift-ctrl. Option alone is never bound.
+# Letters are positions on the keyboard, so Y and Z and punctuation are left out on purpose.
+
+config-version = 2
+start-at-login = true
+auto-reload-config = true
+automatically-unhide-macos-hidden-apps = true
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+persistent-workspaces = ["T", "C", "B", "I", "S", "P", "N"]
+
+accordion-padding = 30
+gaps.inner.horizontal = 6
+gaps.inner.vertical = 6
+gaps.outer.left = 6
+gaps.outer.right = 6
+gaps.outer.top = 6
+gaps.outer.bottom = 6
+
+[mode.main.binding]
+# Places
+cmd-alt-shift-ctrl-t = 'workspace T' # Terminal
+cmd-alt-shift-ctrl-c = 'workspace C' # Code
+cmd-alt-shift-ctrl-b = 'workspace B' # Browser
+cmd-alt-shift-ctrl-i = 'workspace I' # AI apps
+cmd-alt-shift-ctrl-s = 'workspace S' # Social
+cmd-alt-shift-ctrl-p = 'workspace P' # Planning
+cmd-alt-shift-ctrl-n = 'workspace N' # Notes
+cmd-alt-shift-ctrl-1 = 'workspace 1' # scratch
+cmd-alt-shift-ctrl-2 = 'workspace 2' # scratch
+cmd-alt-shift-ctrl-3 = 'workspace 3' # scratch
+
+# Windows
+cmd-alt-shift-ctrl-h = 'focus left'
+cmd-alt-shift-ctrl-j = 'focus down'
+cmd-alt-shift-ctrl-k = 'focus up'
+cmd-alt-shift-ctrl-l = 'focus right'
+cmd-alt-shift-ctrl-left = 'move left'
+cmd-alt-shift-ctrl-down = 'move down'
+cmd-alt-shift-ctrl-up = 'move up'
+cmd-alt-shift-ctrl-right = 'move right'
+cmd-alt-shift-ctrl-tab = 'workspace-back-and-forth'
+cmd-alt-shift-ctrl-f = 'fullscreen'
+cmd-alt-shift-ctrl-w = 'mode window'
+
+# Agents
+cmd-alt-shift-ctrl-a = 'exec-and-forget ~/.config/agentic-mac/bin/next-agent'
+cmd-alt-shift-ctrl-enter = 'exec-and-forget ~/.config/agentic-mac/bin/open-herdr'
+cmd-alt-shift-ctrl-d = 'exec-and-forget ~/.config/agentic-mac/bin/open-cockpit'
+
+# Hyper+W, then one key
+[mode.window.binding]
+esc = 'mode main'
+t = ['move-node-to-workspace --focus-follows-window T', 'mode main']
+c = ['move-node-to-workspace --focus-follows-window C', 'mode main']
+b = ['move-node-to-workspace --focus-follows-window B', 'mode main']
+i = ['move-node-to-workspace --focus-follows-window I', 'mode main']
+s = ['move-node-to-workspace --focus-follows-window S', 'mode main']
+p = ['move-node-to-workspace --focus-follows-window P', 'mode main']
+n = ['move-node-to-workspace --focus-follows-window N', 'mode main']
+1 = ['move-node-to-workspace --focus-follows-window 1', 'mode main']
+2 = ['move-node-to-workspace --focus-follows-window 2', 'mode main']
+3 = ['move-node-to-workspace --focus-follows-window 3', 'mode main']
+h = ['join-with left', 'mode main']
+j = ['join-with down', 'mode main']
+k = ['join-with up', 'mode main']
+l = ['join-with right', 'mode main']
+left = 'resize width -50'
+right = 'resize width +50'
+up = 'resize height -50'
+down = 'resize height +50'
+space = ['layout tiles accordion', 'mode main']
+e = ['balance-sizes', 'mode main']
+f = ['layout floating tiling', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']
+m = ['move-workspace-to-monitor --wrap-around next', 'mode main']
+
+# Small windows float
+[[on-window-detected]]
+if.app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.apple.calculator'
+run = 'layout floating'
+
+# Where your apps open. Written by setup.sh from the apps it found.

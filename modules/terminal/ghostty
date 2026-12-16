@@ -1,0 +1,15 @@
+# Ghostty config from agentic-mac. All options: ghostty +show-config --default --docs
+font-family = JetBrainsMono Nerd Font
+font-size = 14
+theme = light:Catppuccin Latte,dark:Catppuccin Mocha
+window-padding-x = 8
+window-padding-y = 8
+
+# Option types characters such as @ [ ] { } | ~, never commands
+macos-option-as-alt = false
+
+# AeroSpace arranges the windows, so the title bar is not needed
+macos-titlebar-style = hidden
+
+working-directory = home
+window-inherit-working-directory = false

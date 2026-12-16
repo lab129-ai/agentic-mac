@@ -1,0 +1,28 @@
+# workspace | app name. Apps you do not have are skipped.
+T | Ghostty
+C | Zed
+C | Visual Studio Code
+C | Cursor
+C | IntelliJ IDEA
+C | PyCharm
+C | WebStorm
+C | GoLand
+C | Xcode
+B | Google Chrome
+B | Safari
+B | Firefox
+B | Arc
+B | Brave Browser
+B | Microsoft Edge
+I | Claude
+I | Codex
+I | ChatGPT
+I | Antigravity
+S | Slack
+S | Microsoft Teams
+S | Discord
+P | Linear
+P | Todoist
+N | Obsidian
+N | Notes
+N | Notion

@@ -1,0 +1,9 @@
+# herdr config from agentic-mac. Everything else stays at herdr's defaults.
+onboarding = false
+
+[ui]
+status_indicators = "symbols"
+
+[ui.toast]
+delivery = "system" # macOS tells you when an agent needs you
+

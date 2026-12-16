@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: several agents, one keyboard</title>
+<style>
+@page { size: A4 landscape; margin: 9mm; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: 24px; max-width: 1120px; background: #fff; color: #141416; font: 12px/1.35 "Helvetica Neue", Arial, sans-serif; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; border-bottom: 2px solid #141416; padding-bottom: 8px; margin-bottom: 12px; }
+h1 { font-size: 22px; line-height: 1.1; margin: 0; font-weight: 600; }
+header p { margin: 0; color: #55555c; }
+main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 24px; }
+h2 { font-size: 13px; margin: 0 0 4px; font-weight: 600; }
+section { margin-bottom: 13px; }
+section p { margin: 0 0 4px; color: #55555c; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 2.5px 0; border-top: 1px solid #dddbd4; vertical-align: top; }
+td:first-child { width: 43%; padding-right: 8px; }
+kbd { display: inline-block; font: 600 10.5px/1.45 ui-monospace, Menlo, monospace; border: 1px solid #a9a69c; border-radius: 3px; padding: 0 4px; white-space: nowrap; }
+.first { border: 2px solid #e8590c; border-radius: 4px; padding: 8px 10px; }
+footer { border-top: 1px solid #dddbd4; padding-top: 6px; color: #55555c; }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+@media print { body { padding: 0; max-width: none; font-size: 12.5px; line-height: 1.3; } main { grid-template-columns: repeat(3, 1fr); } section { margin-bottom: 12px; } td { padding: 2.6px 0; } kbd { font-size: 11px; line-height: 1.4; } h1 { font-size: 22px; } h2 { font-size: 14px; margin-bottom: 3px; } header { margin-bottom: 8px; padding-bottom: 5px; } .first { padding: 5px 8px; } footer { padding-top: 4px; } }
+</style>
+</head>
+<body>
+<header><h1>Several agents, one keyboard</h1><p><kbd>Hyper</kbd> is Caps Lock, held down. <kbd>Ctrl B</kbd> is pressed and released before the next key.</p></header>
+<main>
+<div>
+<section class="first"><h2>Learn these first</h2><table>
+<tr><td><kbd>Hyper T</kbd></td><td>Terminal, where your agents are</td></tr>
+<tr><td><kbd>Hyper A</kbd></td><td>Next agent that needs you</td></tr>
+<tr><td><kbd>Hyper B</kbd></td><td>Browser</td></tr>
+<tr><td><kbd>Hyper Tab</kbd></td><td>Back to where you were</td></tr>
+<tr><td><kbd>Hyper O</kbd></td><td>Open a project</td></tr>
+<tr><td><kbd>Hyper G</kbd></td><td>Your pull requests: diff, approve</td></tr>
+</table></section>
+<section><h2>Go to a workspace</h2><table>
+<tr><td><kbd>Hyper T</kbd></td><td>Terminal</td></tr>
+<tr><td><kbd>Hyper C</kbd></td><td>Code</td></tr>
+<tr><td><kbd>Hyper B</kbd></td><td>Browser</td></tr>
+<tr><td><kbd>Hyper I</kbd></td><td>AI apps</td></tr>
+<tr><td><kbd>Hyper S</kbd></td><td>Social</td></tr>
+<tr><td><kbd>Hyper P</kbd></td><td>Planning</td></tr>
+<tr><td><kbd>Hyper N</kbd></td><td>Notes</td></tr>
+<tr><td><kbd>Hyper 1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Free to use</td></tr>
+</table></section>
+<section><h2>Raycast</h2><table>
+<tr><td><kbd>Cmd Space</kbd></td><td>Open Raycast</td></tr>
+<tr><td>type <kbd>op</kbd></td><td>Open a project</td></tr>
+<tr><td>type <kbd>kp</kbd></td><td>Free a port</td></tr>
+<tr><td><kbd>Hyper V</kbd></td><td>Clipboard history</td></tr>
+<tr><td><kbd>Hyper Space</kbd></td><td>Search the menus of this app</td></tr>
+</table></section>
+</div>
+<div>
+<section><h2>Windows</h2><table>
+<tr><td><kbd>Hyper H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></td><td>Focus left, down, up, right</td></tr>
+<tr><td><kbd>Hyper</kbd> <kbd>←</kbd> <kbd>↓</kbd> <kbd>↑</kbd> <kbd>→</kbd></td><td>Move the window</td></tr>
+<tr><td><kbd>Hyper F</kbd></td><td>Fullscreen on and off</td></tr>
+<tr><td><kbd>Hyper D</kbd></td><td>Dashboard: all agents</td></tr>
+<tr><td><kbd>Hyper Enter</kbd></td><td>New terminal window with herdr</td></tr>
+</table></section>
+<section><h2>Window mode</h2><p>Press <kbd>Hyper W</kbd>, let go, then one key.</p><table>
+<tr><td><kbd>T</kbd> <kbd>C</kbd> <kbd>B</kbd> <kbd>I</kbd> <kbd>S</kbd> <kbd>P</kbd> <kbd>N</kbd> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Send the window there and follow it</td></tr>
+<tr><td><kbd>←</kbd> <kbd>↓</kbd> <kbd>↑</kbd> <kbd>→</kbd></td><td>Resize, press repeatedly</td></tr>
+<tr><td><kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></td><td>Join with the neighbour</td></tr>
+<tr><td><kbd>Space</kbd></td><td>Side by side, or stacked</td></tr>
+<tr><td><kbd>E</kbd></td><td>All windows equal</td></tr>
+<tr><td><kbd>F</kbd></td><td>Float, or tile again</td></tr>
+<tr><td><kbd>R</kbd></td><td>Reset the layout</td></tr>
+<tr><td><kbd>M</kbd></td><td>Workspace to the next monitor</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Leave window mode</td></tr>
+</table></section>
+<section><h2>Answer an agent</h2><table>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Choose</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>Accept, after reading</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Refuse, or stop the agent</td></tr>
+</table></section>
+</div>
+<div>
+<section><h2>Agents in herdr</h2><p>Press <kbd>Ctrl B</kbd>, let go, then one key.</p><table>
+<tr><td><kbd>A</kbd> / <kbd>Shift A</kbd></td><td>Next / previous agent</td></tr>
+<tr><td><kbd>G</kbd></td><td>Search all agents and terminals</td></tr>
+<tr><td><kbd>Shift G</kbd></td><td>New worktree for one more agent</td></tr>
+<tr><td><kbd>M</kbd></td><td>Back to the main project</td></tr>
+<tr><td><kbd>D</kbd></td><td>See the changes, <kbd>Q</kbd> closes</td></tr>
+<tr><td><kbd>Shift C</kbd></td><td>Remove this worktree, commit first</td></tr>
+<tr><td><kbd>C</kbd></td><td>New tab</td></tr>
+<tr><td><kbd>1</kbd> to <kbd>9</kbd></td><td>Go to that tab</td></tr>
+<tr><td><kbd>V</kbd> / <kbd>-</kbd></td><td>Split side by side / one above the other</td></tr>
+<tr><td><kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></td><td>Focus another pane</td></tr>
+<tr><td><kbd>Z</kbd></td><td>Zoom the pane, and back</td></tr>
+<tr><td><kbd>X</kbd></td><td>Close the pane</td></tr>
+<tr><td><kbd>Q</kbd></td><td>Leave herdr, agents keep running</td></tr>
+<tr><td><kbd>?</kbd></td><td>Show all keys</td></tr>
+</table></section>
+<section><h2>One more agent</h2><table>
+<tr><td><kbd>cr new</kbd> name "task"</td><td>Worktree, ports, agent, task</td></tr>
+<tr><td><kbd>Hyper D</kbd></td><td><kbd>Enter</kbd> go there, <kbd>D</kbd> diff, <kbd>P</kbd> prompt, <kbd>Y</kbd> accept after reading</td></tr>
+<tr><td><kbd>Hyper A</kbd></td><td>Answer when it needs you</td></tr>
+<tr><td><kbd>Ctrl B</kbd> <kbd>D</kbd></td><td>Review and commit</td></tr>
+<tr><td><kbd>git merge</kbd></td><td>In the main workspace, then test</td></tr>
+<tr><td><kbd>cr clean</kbd></td><td>Remove what is merged</td></tr>
+</table></section>
+</div>
+</main>
+<footer>If set up in Raycast: Hyper Q task, Hyper U issue. Free: Hyper E, M, R, X and 4 to 9.</footer>
+</body>
+</html>
