@@ -82,6 +82,7 @@ class Mac:
         # Karabiner asks for a password, so a person installs it first
         with self.brewed.open("a") as f:
             f.write("--cask karabiner-elements\n")
+        self.fake("claude", "#!/bin/bash\n")  # at least one agent
         return self.setup("apply", *MODULES, *args)
 
     def snapshot(self):
@@ -373,7 +374,9 @@ case "$1 $2" in
       if grep -qx "$t" "$list" 2>/dev/null; then echo "$t: installed (x)"; else echo "$t: not installed (x)"; fi
     done
     echo "pi: outdated (v1 < v2) (x)" ;;
-  "integration install") echo "$3" >> "$list" ;;
+  "integration install")
+    if [ "$3" = codex ] && [ ! -d "$HOME/.codex" ]; then echo "codex config directory not found" >&2; exit 1; fi
+    echo "$3" >> "$list" ;;
   "integration uninstall") grep -vx "$3" "$list" > "$list.new"; mv "$list.new" "$list" ;;
 esac
 """
@@ -383,6 +386,7 @@ def test_herdr_integrations_for_installed_agents_and_back(mac):
     mac.fake("herdr", FAKE_HERDR)
     mac.fake("codex", "#!/bin/bash\n")
     mac.fake("agy", "#!/bin/bash\n")
+    (mac.home / ".codex").mkdir()
     (mac.home.parent / "integrations").write_text("claude\n")  # yours, from before
     out = mac.setup("apply", "agents")
     assert "herdr integration install codex" in out
@@ -398,3 +402,17 @@ def test_every_agent_gets_the_herdr_guide(mac):
         assert "Close only what you opened" in mac.read(f"{folder}/herdr-at-work/SKILL.md")
     mac.setup("undo", "agents")
     assert not (mac.home / ".claude").exists()
+
+
+def test_an_agent_that_never_ran_does_not_stop_the_setup(mac):
+    mac.fake("herdr", FAKE_HERDR)
+    mac.fake("codex", "#!/bin/bash\n")
+    out = mac.setup("apply", "agents")
+    assert "Start codex once, then run this module again" in out
+    assert (mac.home / ".config/herdr/config.toml").exists()
+
+
+def test_at_least_one_agent_is_needed(mac):
+    mac.fake("herdr", FAKE_HERDR)
+    assert "Install at least one of claude, codex or agy" in mac.setup("apply", "agents")
+    assert "no agent found" in mac.setup("check", "agents", code=1)

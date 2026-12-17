@@ -35,15 +35,27 @@ steps() {
     own_file "$REPO/modules/agents/skill/herdr-at-work/SKILL.md" "$name/herdr-at-work/SKILL.md"
   done
 
-  # herdr's own hooks: they tell herdr what an agent is doing, and let it restore sessions
+  # herdr's own hooks: they tell herdr what an agent is doing, and let it restore sessions.
+  # Every agent is optional, but at least one is needed.
+  local found=""
   for name in claude codex agy; do
-    if command -v "$name" >/dev/null || [ "$MODE" = plan ]; then integration "$name"; fi
+    if command -v "$name" >/dev/null; then
+      found="$found $name"
+      integration "$name"
+    fi
   done
+  if [ -z "$found" ]; then
+    case "$MODE" in
+      plan) todo "herdr integration for each agent you have: claude, codex or agy" ;;
+      check) missing "no agent found: install claude, codex or agy" ;;
+      apply) hand "no agent found. Install at least one of claude, codex or agy, then run this module again" ;;
+    esac
+  fi
 }
 
 # integration AGENT: herdr integration install, only where nothing is there yet
 integration() {
-  local target=$1 state
+  local target=$1 state error
   [ "$1" != agy ] || target=antigravity-cli
   if ! command -v herdr >/dev/null; then
     [ "$MODE" != plan ] || todo "herdr integration for $1, if you have it"
@@ -52,13 +64,17 @@ integration() {
   state=$(herdr integration status 2>/dev/null | sed -n "s/^$target: \([a-z ]*\).*/\1/p")
   state=${state% } # the line is "codex: not installed (path)"
   case "$state" in
-    installed) ok "herdr knows $1" ;;
+    installed | current) ok "herdr knows $1" ;;
     "not installed")
       case "$MODE" in
         plan) todo "herdr integration install $target (if you have $1)" ;;
         check) missing "herdr integration for $1 is not installed" ;;
         apply)
-          herdr integration install "$target" >/dev/null || stop "herdr integration install $target failed"
+          if ! error=$(herdr integration install "$target" 2>&1); then
+            # Usually the agent has never run, so its settings folder is missing
+            hand "$1 is installed but not set up yet ($error). Start $1 once, then run this module again"
+            return 0
+          fi
           record integration "$target"
           todo "herdr integration install $target"
           ;;
