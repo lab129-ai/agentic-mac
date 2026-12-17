@@ -1,6 +1,9 @@
 # shellcheck shell=bash
 # Homebrew, Git basics, command line tools.
 
+pitch() { say "The tools every terminal day needs: fast search, Git in a clear view, folders you jump to by name."; }
+try_it() { say "rg TODO searches all files, lg shows Git, z and a folder name jumps there."; }
+
 steps() {
   local name
   if find_brew; then

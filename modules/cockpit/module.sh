@@ -1,6 +1,9 @@
 # shellcheck shell=bash
 # cr: an agent with its own worktree and ports in one step, and all agents on one screen.
 
+pitch() { say "cr new starts an agent with its own copy of the project and its own ports, in one line. Hyper D shows all of them."; }
+try_it() { say "cr new try-it "Say hello", then Hyper D."; }
+
 steps() {
   local name
   package formula uv

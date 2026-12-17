@@ -31,8 +31,8 @@ You start in a plain Terminal. After `agents`, they move over: `Hyper Enter` ope
 ### Steps
 
 1. Run `./setup.sh plan`. Add `--projects FOLDER` if their projects are not in `~/Projects`; ask.
-2. Tell them in a few sentences what would change. Name every line that says REPLACE, and everything marked "by hand". Wait for a yes.
-3. Apply one module at a time, in this order: `base`, `hyper`, `windows`, `launcher`, `terminal`, `agents`, `cockpit`. After each one, show them the "by hand" lines and wait until they have done them.
+2. Present the plan as what they will be able to do, not as a list of packages: each module starts with one line about that. Make them curious, keep it short, then say in a few sentences what would change. Name every line that says REPLACE, and everything marked "by hand". Wait for a yes.
+3. Apply one module at a time, in this order: `base`, `hyper`, `windows`, `launcher`, `terminal`, `agents`, `cockpit`. After each one, show them the "by hand" lines and wait until they have done them. Then let them try the line after "Try it" right away, so every module ends with something that works.
 4. After `launcher`, offer [docs/raycast.md](docs/raycast.md). If they use GitHub, recommend its first part, `Hyper G` for pull requests. Then ask once which of these they use: Todoist, Things, Linear, Jira, Slack, Spotify. Walk them only through the matching rows, one step at a time, and wait for "done" after each. No answer means skip it. Rules for this part:
    - They create accounts and sign in themselves. Never type passwords or tokens.
    - Suggest only the keys on that page. If they want a taken key, say what it already does.

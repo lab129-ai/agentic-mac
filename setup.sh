@@ -85,8 +85,13 @@ for MODULE in $modules; do
   heading "$MODULE"
   # shellcheck disable=SC1090
   . "$REPO/modules/$MODULE/module.sh"
+  if [ "$MODE" != check ]; then pitch; fi
   steps
   [ "$MODE" = check ] || by_hand
+  if [ "$MODE" = apply ]; then
+    say ""
+    say "Done with $MODULE. Try it: $(try_it)"
+  fi
 done
 
 if [ "$MODE" = check ] && [ "$PROBLEMS" -gt 0 ]; then
@@ -96,5 +101,6 @@ if [ "$MODE" = check ] && [ "$PROBLEMS" -gt 0 ]; then
 fi
 if [ "$MODE" = plan ]; then
   say ""
-  say "Nothing was changed. Copies of your files would go to $(short "$STATE/backup")."
+  say "Nothing was changed yet. Copies of your files would go to $(short "$STATE/backup"), and ./setup.sh undo puts everything back."
+  say "Start with: ./setup.sh apply base"
 fi

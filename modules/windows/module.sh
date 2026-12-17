@@ -1,6 +1,9 @@
 # shellcheck shell=bash
 # AeroSpace with named workspaces, for the apps you have.
 
+pitch() { say "Every app gets its place. Hyper B is the browser, Hyper T the terminal, no more hunting for windows."; }
+try_it() { say "Hyper B, then Hyper Tab. You jumped there and back."; }
+
 steps() {
   local target="$HOME/.aerospace.toml" config existing=""
   package cask nikitabobko/tap/aerospace AeroSpace

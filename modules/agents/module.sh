@@ -1,6 +1,9 @@
 # shellcheck shell=bash
 # herdr, its keys, and the scripts behind Hyper+A, Hyper+Enter, Ctrl+B M and Open Project.
 
+pitch() { say "herdr runs your agents side by side and tells you which one needs you. Hyper A takes you there."; }
+try_it() { say "Hyper Enter opens herdr. Start your agent there."; }
+
 steps() {
   local config="$HOME/.config/herdr/config.toml" ours name
   package formula herdr

@@ -1,6 +1,9 @@
 # shellcheck shell=bash
 # Raycast with two scripts: Open Project and Kill Port.
 
+pitch() { say "Cmd Space starts everything else. Hyper O opens any project by typing a few letters."; }
+try_it() { say "Hyper O, type part of a project name, Enter."; }
+
 steps() {
   local list
   if [ "$(uname -m)" = arm64 ]; then

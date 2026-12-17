@@ -57,6 +57,17 @@ Nothing is sent anywhere. Programs come from Homebrew, the library for the dashb
 
 macOS 15 or newer. On a Mac that your employer manages, ask first. Raycast from Homebrew needs an Apple chip.
 
+## Known limits
+
+This is version 0.1. What has been tried on a real or virtual Mac, and what not yet:
+
+- **Tried in a virtual Mac (macOS 26.6):** `plan` on a Mac with nothing on it, the stop for the Homebrew password, Karabiner's driver with our Caps Lock rule, and Antigravity guiding through the plan and the module `base`.
+- **Not tried end to end yet:** Caps Lock as Hyper on real hardware with a fresh user, AeroSpace, Raycast and its hotkeys, Ghostty, `Hyper D`, `cr new` with a real agent, `show-window`, `herdr integration install`, the rest of a guided run, Claude Code and Codex as the agent that sets it up.
+- **Tested automatically:** every module's plan, apply, check and undo on a throwaway home folder, herdr keys and `cr` in a separate herdr, the cockpit screen.
+- Intel Macs: Raycast from Homebrew needs an Apple chip. The rest should work, but nobody has tried it.
+
+If something does not work, please open an issue with the output of `./setup.sh check`.
+
 ## Test it
 
 ```sh

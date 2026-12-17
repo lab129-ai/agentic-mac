@@ -1,6 +1,9 @@
 # shellcheck shell=bash
 # Ghostty, zsh and a prompt.
 
+pitch() { say "A fast terminal with a prompt that shows branch and state, and suggestions while you type."; }
+try_it() { say "open a new terminal window and type cd into a Git folder."; }
+
 steps() {
   package cask ghostty Ghostty
   package cask font-jetbrains-mono-nerd-font

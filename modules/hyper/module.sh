@@ -1,6 +1,9 @@
 # shellcheck shell=bash
 # Caps Lock becomes Hyper. The rule is added to your Karabiner config, nothing else changes.
 
+pitch() { say "Caps Lock becomes Hyper: one hand, one letter, and you are anywhere on your Mac."; }
+try_it() { say "hold Caps Lock and press a letter. Nothing is typed."; }
+
 steps() {
   local file="$HOME/.config/karabiner/karabiner.json" state
   package cask karabiner-elements "Karabiner-Elements" password
